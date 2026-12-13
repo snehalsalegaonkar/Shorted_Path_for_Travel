@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Full-Stack Engine | Trie + Graph + LRU Cache</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DSA Full-Stack Engine</h1>
+      <p>Java Backend (Zero External Dependencies) + Live Web UI</p>
+    </div>
+    <span class="badge">Trie • Dijkstra • LRU Cache</span>
+  </header>
+
+  <main class="grid">
+    <!-- Module 1: Trie Autocomplete -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Prefix Autocomplete (Trie)</h2>
+        <span class="complexity">O(L) Lookup</span>
+      </div>
+      <p class="desc">Type a prefix (e.g., <code>na</code>, <code>pu</code>, <code>hy</code>) or insert a new city into the Trie.</p>
+
+      <div class="row">
+        <input id="prefixInput" type="text" placeholder="Search city prefix..." autocomplete="off" />
+      </div>
+      <div id="trieMeta" class="meta">Query time: 0 µs</div>
+      <ul id="suggestionList" class="pill-list"></ul>
+
+      <hr />
+      <div class="row">
+        <input id="newCityInput" type="text" placeholder="Add new city (e.g., Hingoli)" />
+        <button id="addCityBtn" type="button">Insert</button>
+      </div>
+      <div id="insertStatus" class="meta"></div>
+    </section>
+
+    <!-- Module 2: Dijkstra Shortest Route -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Shortest Route Finder (Graph + Dijkstra)</h2>
+        <span class="complexity">O((V + E) log V)</span>
+      </div>
+      <p class="desc">Compute minimum-distance path using an Adjacency List + Min-Heap PriorityQueue.</p>
+
+      <div class="row">
+        <select id="fromSelect">
+          <option value="Nagpur">Nagpur</option>
+          <option value="Pune">Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Nashik">Nashik</option>
+          <option value="Nanded">Nanded</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Kolkata">Kolkata</option>
+        </select>
+        <span class="arrow">→</span>
+        <select id="toSelect">
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Pune">Pune</option>
+          <option value="Nagpur">Nagpur</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Kolkata">Kolkata</option>
+          <option value="Nashik">Nashik</option>
+          <option value="Nanded">Nanded</option>
+        </select>
+        <button id="findRouteBtn" type="button">Find Path</button>
+      </div>
+
+      <div id="routeOutput" class="result-box">
+        Click <strong>Find Path</strong> to run Dijkstra's algorithm.
+      </div>
+    </section>
+
+    <!-- Module 3: LRU Cache Inspector -->
+    <section class="card full-width">
+      <div class="card-head">
+        <h2>3. Live LRU Cache Inspector (HashMap + Doubly Linked List)</h2>
+        <span class="complexity">O(1) Get / Put (Capacity: 4)</span>
+      </div>
+      <p class="desc">Repeat a route query to observe a <strong>Cache HIT</strong>; run 5 distinct routes to see the Least Recently Used entry evicted.</p>
+      <div id="cacheStats" class="meta">Hits: 0 | Misses: 0</div>
+      <div id="cacheSlots" class="cache-track"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
